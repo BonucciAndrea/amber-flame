@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="162"
+     viewBox="0 0 1180 162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+  <rect width="1180" height="162" fill="#fafaf9"/>
+  <text x="16" y="26" font-size="15" font-weight="600" fill="#1c1917">amber-flame</text>
+  <text x="16" y="44" font-size="11" fill="#57534e">/home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k · 1.9.5 (embedded, stdlib: /home/claude/amber-ecosystem/python-amber/src/amber/kmodules)</text>
+  <text x="16" y="60" font-size="11" fill="#78716c">total 1.695 s · 11 statement(s) · best of 1 · 25 boxes too narrow to draw</text>
+  <line x1="16" y1="66" x2="1164" y2="66" stroke="#e7e5e4"/>
+  <g><title>dev trades`px
+apply · total 1.502 ms (0.1%) · self 1.499 ms</title><rect x="16.5" y="74" width="0.6" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/></g>
+  <g><title>select vwap:wavg[sz;px], n:#px, shares:sum sz by sym from trades
+qsql · total 442.131 ms (26.1%) · self 442.128 ms</title><rect x="17.6" y="74" width="298.4" height="19" rx="2" fill="#7c2d12" fill-opacity="0.92"/><text x="21.6" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">select vwap:wavg[sz;px], n:#px, shares:sum …</text></g>
+  <g><title>select v:avg px by sym from trades where px&gt;0
+qsql · total 330.811 ms (19.5%) · self 325.338 ms</title><rect x="317.0" y="74" width="223.0" height="19" rx="2" fill="#7c2d12" fill-opacity="0.92"/><text x="321.0" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">select v:avg px by sym from tra…</text></g>
+  <g><title>select from trades where px&gt;0
+where · total 5.471 ms (0.3%) · self 5.471 ms</title><rect x="317.0" y="95" width="2.7" height="19" rx="2" fill="#7e22ce" fill-opacity="0.92"/></g>
+  <g><title>aj[`sym`time; trades; quotes]
+apply · total 30.573 ms (1.8%) · self 30.568 ms · arena peak 1,048,576 B</title><rect x="541.0" y="74" width="19.7" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/></g>
+  <g><title>select open:first px, high:max px, low:min px, close:last px, vol:sum sz by sym,time:60000 xbar time from trades
+qsql · total 52.051 ms (3.1%) · self 52.048 ms · arena peak 80 B</title><rect x="561.7" y="74" width="34.2" height="19" rx="2" fill="#7c2d12" fill-opacity="0.92"/><text x="565.7" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">sel…</text></g>
+  <g><title>wj[(trades[`time]-120000; trades`time); `sym`time; trades; quotes; ((`maxAsk;max;`ask);(`minBid;min;`bid))]
+apply · total 633.972 ms (37.4%) · self 633.270 ms · arena peak 5,138,022 B</title><rect x="597.0" y="74" width="428.3" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/><text x="601.0" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">wj[(trades[`time]-120000; trades`time); `sym`time; trades; quot…</text></g>
+  <g><title>avg (trades`px)*trades`sz
+apply · total 1.394 ms (0.1%) · self 220.9 µs</title><rect x="1026.3" y="74" width="0.6" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/></g>
+  <g><title>(trades`px)*trades`sz
+expr · total 1.173 ms (0.1%) · self 1.165 ms</title><rect x="1026.3" y="95" width="0.6" height="19" rx="2" fill="#a16207" fill-opacity="0.92"/></g>
+  <g><title>sum deltas trades`px
+apply · total 101.863 ms (6.0%) · self 3.260 ms</title><rect x="1027.2" y="74" width="68.0" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/><text x="1031.2" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">sum delt…</text></g>
+  <g><title>deltas trades`px
+apply · total 98.603 ms (5.8%) · self 98.598 ms</title><rect x="1027.2" y="95" width="65.8" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/><text x="1031.2" y="109.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">deltas t…</text></g>
+  <g><title>max deltas trades`px
+apply · total 100.093 ms (5.9%) · self 0 ns
+children measured slower than the whole; self time shown as 0</title><rect x="1096.2" y="74" width="66.8" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/><text x="1100.2" y="88.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">max delt…</text></g>
+  <g><title>deltas trades`px
+apply · total 109.602 ms (6.5%) · self 109.599 ms</title><rect x="1096.2" y="95" width="73.2" height="19" rx="2" fill="#b45309" fill-opacity="0.92"/><text x="1100.2" y="109.5" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" fill="#ffffff">deltas tr…</text></g>
+  <line x1="16" y1="124" x2="1164" y2="124" stroke="#e7e5e4"/>
+  <text x="16" y="144.5" font-size="10" fill="#78716c">width = time</text>
+  <rect x="112" y="136" width="9" height="9" rx="2" fill="#c2410c"/><text x="125" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">statement</text> <rect x="196" y="136" width="9" height="9" rx="2" fill="#7c2d12"/><text x="209" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">qsql</text> <rect x="280" y="136" width="9" height="9" rx="2" fill="#0369a1"/><text x="293" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">from</text> <rect x="364" y="136" width="9" height="9" rx="2" fill="#7e22ce"/><text x="377" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">where</text> <rect x="448" y="136" width="9" height="9" rx="2" fill="#b45309"/><text x="461" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">apply</text> <rect x="532" y="136" width="9" height="9" rx="2" fill="#a16207"/><text x="545" y="144.5" font-size="10" font-family="ui-monospace,monospace" fill="#78716c">expr</text>
+</svg>

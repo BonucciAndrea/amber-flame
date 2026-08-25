@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>amber-flame — /home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k</title>
+<style>
+  :root { color-scheme: light dark;
+    --bg:#fafaf9; --fg:#1c1917; --muted:#78716c; --line:#e7e5e4; --card:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root {
+    --bg:#1c1917; --fg:#fafaf9; --muted:#a8a29e; --line:#292524; --card:#242020; } }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+    font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; }
+  .wrap { max-width:1240px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:20px; margin:0 0 2px; letter-spacing:-.01em; }
+  .sub { color:var(--muted); font:12px ui-monospace,SFMono-Regular,Menlo,monospace; margin-bottom:20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:14px; margin-bottom:18px; overflow-x:auto; }
+  #flame { min-height:120px; }
+  .box { cursor:pointer; }
+  .box:hover rect { fill-opacity:1; stroke:var(--fg); stroke-width:1; }
+  #tip { position:fixed; pointer-events:none; opacity:0; transition:opacity .08s;
+    background:var(--card); border:1px solid var(--line); border-radius:8px; padding:9px 11px;
+    font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; max-width:520px;
+    box-shadow:0 8px 26px rgba(0,0,0,.22); z-index:10; white-space:pre-wrap; }
+  table { border-collapse:collapse; width:100%; font:12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+  th, td { text-align:left; padding:5px 9px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  td.e { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:520px; }
+  td.k { font-size:11px; opacity:.85; }
+  .bar { display:flex; gap:6px; align-items:center; margin-bottom:12px; flex-wrap:wrap; }
+  button { font:12px ui-monospace,monospace; padding:4px 11px; border-radius:6px;
+    border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; }
+  button:hover { border-color:var(--muted); }
+  .note { color:var(--muted); font-size:12px; }
+  ul.warn { margin:6px 0 0; padding-left:20px; color:#b45309; font-size:12px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--muted); margin:0 0 10px; }
+</style></head><body><div class="wrap">
+<h1>amber-flame</h1>
+<div class="sub">/home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k &middot; 1.9.5 (embedded, stdlib: /home/claude/amber-ecosystem/python-amber/src/amber/kmodules) &middot;
+  total 1.695 s &middot; best of 1</div>
+
+<div class="bar">
+  <button id="reset">Reset zoom</button>
+  <span class="note" id="crumb">click a box to zoom into its subtree</span>
+</div>
+
+<div class="card"><div id="flame"></div></div>
+
+<div class="card">
+  <h2>Where the self time went</h2>
+  <table><thead><tr><th>#</th><th>kind</th><th>expression</th>
+    <th class="n">self</th><th class="n">total</th><th class="n">share</th></tr></thead>
+    <tbody><tr><td class='n'>1</td><td class='k apply'>apply</td><td class='e'>wj[(trades[`time]-120000; trades`time); `sym`time; trades; quotes; ((`maxAsk;max;`ask);(`minBid;min;`bid))]</td><td class='n'>633.270 ms</td><td class='n'>633.972 ms</td><td class='n'>37.4%</td></tr><tr><td class='n'>2</td><td class='k qsql'>qsql</td><td class='e'>select vwap:wavg[sz;px], n:#px, shares:sum sz by sym from trades</td><td class='n'>442.128 ms</td><td class='n'>442.131 ms</td><td class='n'>26.1%</td></tr><tr><td class='n'>3</td><td class='k qsql'>qsql</td><td class='e'>select v:avg px by sym from trades where px&gt;0</td><td class='n'>325.338 ms</td><td class='n'>330.811 ms</td><td class='n'>19.2%</td></tr><tr><td class='n'>4</td><td class='k apply'>apply</td><td class='e'>deltas trades`px</td><td class='n'>109.599 ms</td><td class='n'>109.602 ms</td><td class='n'>6.5%</td></tr><tr><td class='n'>5</td><td class='k apply'>apply</td><td class='e'>deltas trades`px</td><td class='n'>98.598 ms</td><td class='n'>98.603 ms</td><td class='n'>5.8%</td></tr><tr><td class='n'>6</td><td class='k qsql'>qsql</td><td class='e'>select open:first px, high:max px, low:min px, close:last px, vol:sum sz by sym,time:60000 xbar time from trad</td><td class='n'>52.048 ms</td><td class='n'>52.051 ms</td><td class='n'>3.1%</td></tr><tr><td class='n'>7</td><td class='k apply'>apply</td><td class='e'>aj[`sym`time; trades; quotes]</td><td class='n'>30.568 ms</td><td class='n'>30.573 ms</td><td class='n'>1.8%</td></tr><tr><td class='n'>8</td><td class='k where'>where</td><td class='e'>select from trades where px&gt;0</td><td class='n'>5.471 ms</td><td class='n'>5.471 ms</td><td class='n'>0.3%</td></tr><tr><td class='n'>9</td><td class='k apply'>apply</td><td class='e'>sum deltas trades`px</td><td class='n'>3.260 ms</td><td class='n'>101.863 ms</td><td class='n'>0.2%</td></tr><tr><td class='n'>10</td><td class='k apply'>apply</td><td class='e'>dev trades`px</td><td class='n'>1.499 ms</td><td class='n'>1.502 ms</td><td class='n'>0.1%</td></tr><tr><td class='n'>11</td><td class='k expr'>expr</td><td class='e'>(trades`px)*trades`sz</td><td class='n'>1.165 ms</td><td class='n'>1.173 ms</td><td class='n'>0.1%</td></tr><tr><td class='n'>12</td><td class='k expr'>expr</td><td class='e'>trades[`time]-120000; trades`time</td><td class='n'>666.6 µs</td><td class='n'>675.2 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>13</td><td class='k apply'>apply</td><td class='e'>avg trades`px</td><td class='n'>415.7 µs</td><td class='n'>419.1 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>14</td><td class='k apply'>apply</td><td class='e'>sum trades`sz</td><td class='n'>373.3 µs</td><td class='n'>384.0 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>15</td><td class='k apply'>apply</td><td class='e'>avg (trades`px)*trades`sz</td><td class='n'>220.9 µs</td><td class='n'>1.394 ms</td><td class='n'>0.0%</td></tr><tr><td class='n'>16</td><td class='k expr'>expr</td><td class='e'>(trades[`time]-120000; trades`time)</td><td class='n'>14.0 µs</td><td class='n'>689.2 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>17</td><td class='k apply'>apply</td><td class='e'>trades`sz</td><td class='n'>10.8 µs</td><td class='n'>10.8 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>18</td><td class='k expr'>expr</td><td class='e'>(`maxAsk;max;`ask);(`minBid;min;`bid)</td><td class='n'>5.7 µs</td><td class='n'>5.7 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>19</td><td class='k expr'>expr</td><td class='e'>120000; trades`time</td><td class='n'>4.7 µs</td><td class='n'>4.7 µs</td><td class='n'>0.0%</td></tr><tr><td class='n'>20</td><td class='k apply'>apply</td><td class='e'>trades`px</td><td class='n'>4.6 µs</td><td class='n'>4.6 µs</td><td class='n'>0.0%</td></tr></tbody></table>
+</div>
+
+<div class='card'><h2>Notes</h2><ul class='warn'><li>&#x27;max deltas trades`px&#x27;: its parts measured slower than the whole (109.602 ms vs 100.093 ms). The engine fuses or folds them inside the parent but not in isolation, so this node&#x27;s self time is shown as zero.</li></ul></div>
+
+<div class="card note">
+  <h2>How these numbers were made</h2>
+  <p style="margin:0 0 8px">Amber has no per-node instrumentation, and this tool does not add any —
+  a hook inside the evaluator's inner loop would slow down every user who never profiles anything.
+  Per-node timing comes from <b>decomposition and re-evaluation</b>: the statement is split into the
+  nested subexpressions its own grammar implies, each is timed separately with the engine's
+  <code>\trace</code>, best of 1, and a node's <i>self</i> time is its total minus its
+  children's.</p>
+  <p style="margin:0">That is a real measurement, not a model. What it costs: subexpressions are
+  evaluated more than once (so statements that assign are timed whole, never decomposed); shared work
+  is counted once per occurrence; and a subexpression timed alone may be compiled differently from
+  the same text inside its parent, because the engine folds and fuses. Where the parts measured
+  slower than the whole, the note above says so rather than drawing impossible geometry.</p>
+</div>
+
+<div id="tip"></div>
+<script>
+const DATA = {"source": "/home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k", "engine": "1.9.5 (embedded, stdlib: /home/claude/amber-ecosystem/python-amber/src/amber/kmodules)", "backend": "embedded", "repeats": 1, "total": 1.695193426, "wall": 18.345401293999885, "warnings": ["'max deltas trades`px': its parts measured slower than the whole (109.602 ms vs 100.093 ms). The engine fuses or folds them inside the parent but not in isolation, so this node's self time is shown as zero."], "roots": [{"text": "sum trades`sz", "kind": "apply", "total": 0.00038403699999999994, "self": 0.0003732799999999999, "parse": 2.2999999999999996e-06, "execute": 0.00038169999999999995, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`sz", "kind": "apply", "total": 1.0756999999999999e-05, "self": 1.0756999999999999e-05, "parse": 2.8999999999999998e-06, "execute": 7.8e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "avg trades`px", "kind": "apply", "total": 0.000419052, "self": 0.000415713, "parse": 2.4e-06, "execute": 0.0004166, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`px", "kind": "apply", "total": 3.3389999999999997e-06, "self": 3.3389999999999997e-06, "parse": 1.4e-06, "execute": 1.8999999999999998e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "dev trades`px", "kind": "apply", "total": 0.0015024370000000001, "self": 0.001498809, "parse": 2.4e-06, "execute": 0.0015, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`px", "kind": "apply", "total": 3.628e-06, "self": 3.628e-06, "parse": 1.4e-06, "execute": 2.2e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "select vwap:wavg[sz;px], n:#px, shares:sum sz by sym from trades", "kind": "qsql", "total": 0.442130776, "self": 0.44212803900000003, "parse": 7.270000000000001e-07, "execute": 0.44213, "arena": 0, "note": "", "over": false, "children": [{"text": "trades", "kind": "from", "total": 2.7370000000000002e-06, "self": 2.7370000000000002e-06, "parse": 1.3e-06, "execute": 1.4e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "select v:avg px by sym from trades where px>0", "kind": "qsql", "total": 0.330810847, "self": 0.325337876, "parse": 7.990000000000001e-07, "execute": 0.33081, "arena": 0, "note": "", "over": false, "children": [{"text": "trades", "kind": "from", "total": 2.244e-06, "self": 2.244e-06, "parse": 1.1e-06, "execute": 1.1e-06, "arena": 0, "note": "", "over": false, "children": []}, {"text": "select from trades where px>0", "kind": "where", "total": 0.005470727, "self": 0.005470727, "parse": 6.68e-07, "execute": 0.00547, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "aj[`sym`time; trades; quotes]", "kind": "apply", "total": 0.03057336, "self": 0.030567866, "parse": 3.2999999999999997e-06, "execute": 0.03057, "arena": 1048576, "note": "", "over": false, "children": [{"text": "`sym`time", "kind": "expr", "total": 1.142e-06, "self": 1.142e-06, "parse": 5.37e-07, "execute": 5.6e-07, "arena": 0, "note": "", "over": false, "children": []}, {"text": "trades", "kind": "expr", "total": 2.106e-06, "self": 2.106e-06, "parse": 9.61e-07, "execute": 1.1e-06, "arena": 0, "note": "", "over": false, "children": []}, {"text": "quotes", "kind": "expr", "total": 2.246e-06, "self": 2.246e-06, "parse": 1.1e-06, "execute": 1.1e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "select open:first px, high:max px, low:min px, close:last px, vol:sum sz by sym,time:60000 xbar time from trades", "kind": "qsql", "total": 0.052050975, "self": 0.052048144, "parse": 9.380000000000001e-07, "execute": 0.05205, "arena": 80, "note": "", "over": false, "children": [{"text": "trades", "kind": "from", "total": 2.8309999999999997e-06, "self": 2.8309999999999997e-06, "parse": 1.4e-06, "execute": 1.4e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "wj[(trades[`time]-120000; trades`time); `sym`time; trades; quotes; ((`maxAsk;max;`ask);(`minBid;min;`bid))]", "kind": "apply", "total": 0.6339721300000001, "self": 0.633270482, "parse": 1.21e-05, "execute": 0.6339600000000001, "arena": 5138022, "note": "", "over": false, "children": [{"text": "(trades[`time]-120000; trades`time)", "kind": "expr", "total": 0.00068924, "self": 1.4010000000000064e-05, "parse": 3.5e-06, "execute": 0.0006857, "arena": 0, "note": "", "over": false, "children": [{"text": "trades[`time]-120000; trades`time", "kind": "expr", "total": 0.00067523, "self": 0.000666553, "parse": 3.3999999999999996e-06, "execute": 0.0006718, "arena": 0, "note": "", "over": false, "children": [{"text": "trades[`time]", "kind": "expr", "total": 3.93e-06, "self": 3.93e-06, "parse": 1.5e-06, "execute": 2.4e-06, "arena": 0, "note": "", "over": false, "children": []}, {"text": "120000; trades`time", "kind": "expr", "total": 4.7470000000000005e-06, "self": 4.7470000000000005e-06, "parse": 2e-06, "execute": 2.7e-06, "arena": 0, "note": "", "over": false, "children": []}]}]}, {"text": "`sym`time", "kind": "expr", "total": 1.437e-06, "self": 1.437e-06, "parse": 9.67e-07, "execute": 4.25e-07, "arena": 0, "note": "", "over": false, "children": []}, {"text": "trades", "kind": "expr", "total": 2.189e-06, "self": 2.189e-06, "parse": 9.54e-07, "execute": 1.2e-06, "arena": 0, "note": "", "over": false, "children": []}, {"text": "quotes", "kind": "expr", "total": 2.144e-06, "self": 2.144e-06, "parse": 1e-06, "execute": 1.1e-06, "arena": 0, "note": "", "over": false, "children": []}, {"text": "((`maxAsk;max;`ask);(`minBid;min;`bid))", "kind": "expr", "total": 6.638e-06, "self": 9.09000000000001e-07, "parse": 4.2e-06, "execute": 2.4e-06, "arena": 0, "note": "", "over": false, "children": [{"text": "(`maxAsk;max;`ask);(`minBid;min;`bid)", "kind": "expr", "total": 5.728999999999999e-06, "self": 5.728999999999999e-06, "parse": 3.7999999999999996e-06, "execute": 1.8999999999999998e-06, "arena": 0, "note": "", "over": false, "children": []}]}]}, {"text": "avg (trades`px)*trades`sz", "kind": "apply", "total": 0.001394137, "self": 0.00022090899999999982, "parse": 4.1e-06, "execute": 0.00139, "arena": 0, "note": "", "over": false, "children": [{"text": "(trades`px)*trades`sz", "kind": "expr", "total": 0.0011732280000000001, "self": 0.001165351, "parse": 3.2e-06, "execute": 0.00117, "arena": 0, "note": "", "over": false, "children": [{"text": "(trades`px)", "kind": "expr", "total": 4.138e-06, "self": 1.9100000000000037e-07, "parse": 1.6e-06, "execute": 2.4999999999999998e-06, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`px", "kind": "apply", "total": 3.947e-06, "self": 3.947e-06, "parse": 1.6e-06, "execute": 2.2999999999999996e-06, "arena": 0, "note": "", "over": false, "children": []}]}, {"text": "trades`sz", "kind": "apply", "total": 3.7389999999999997e-06, "self": 3.7389999999999997e-06, "parse": 1.6999999999999998e-06, "execute": 2e-06, "arena": 0, "note": "", "over": false, "children": []}]}]}, {"text": "sum deltas trades`px", "kind": "apply", "total": 0.10186294500000001, "self": 0.0032604050000000218, "parse": 2.8999999999999998e-06, "execute": 0.10186, "arena": 0, "note": "", "over": false, "children": [{"text": "deltas trades`px", "kind": "apply", "total": 0.09860253999999999, "self": 0.09859789399999999, "parse": 2.4999999999999998e-06, "execute": 0.0986, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`px", "kind": "apply", "total": 4.645999999999999e-06, "self": 4.645999999999999e-06, "parse": 1.6999999999999998e-06, "execute": 2.8999999999999998e-06, "arena": 0, "note": "", "over": false, "children": []}]}]}, {"text": "max deltas trades`px", "kind": "apply", "total": 0.10009273000000002, "self": 0.0, "parse": 2.7e-06, "execute": 0.10009000000000001, "arena": 0, "note": "", "over": true, "children": [{"text": "deltas trades`px", "kind": "apply", "total": 0.10960243, "self": 0.1095988, "parse": 2.4e-06, "execute": 0.1096, "arena": 0, "note": "", "over": false, "children": [{"text": "trades`px", "kind": "apply", "total": 3.63e-06, "self": 3.63e-06, "parse": 1.4e-06, "execute": 2.2e-06, "arena": 0, "note": "", "over": false, "children": []}]}]}]};
+const COLOURS = {statement:"#c2410c",qsql:"#7c2d12",from:"#0369a1",where:"#7e22ce",
+                  apply:"#b45309",expr:"#a16207",error:"#9f1239"};
+const ROW = 22, PAD = 6;
+const flame = document.getElementById("flame");
+const tip = document.getElementById("tip");
+const crumb = document.getElementById("crumb");
+let focus = null;
+
+function fmt(s) {
+  if (s >= 1) return s.toFixed(3) + " s";
+  if (s >= 1e-3) return (s * 1e3).toFixed(3) + " ms";
+  if (s >= 1e-6) return (s * 1e6).toFixed(1) + " \u00b5s";
+  return (s * 1e9).toFixed(0) + " ns";
+}
+
+function draw() {
+  const roots = focus ? [focus] : DATA.roots;
+  const total = roots.reduce((sum, node) => sum + node.total, 0) || 1e-12;
+  const width = Math.max(flame.clientWidth || 1100, 640) - 2 * PAD;
+  const scale = width / total;
+  let depth = 0;
+  const parts = [];
+
+  function box(node, x, level) {
+    const w = node.total * scale;
+    if (w < 0.5) return;
+    depth = Math.max(depth, level);
+    const colour = COLOURS[node.kind] || "#57534e";
+    const label = node.text.length * 6.6 < w - 6
+      ? node.text
+      : (w > 40 ? node.text.slice(0, Math.max(1, Math.floor(w / 6.6) - 2)) + "\u2026" : "");
+    parts.push(
+      `<g class="box" data-i="${parts.length}">` +
+      `<rect x="${x.toFixed(1)}" y="${level * ROW}" width="${Math.max(w - 1, .6).toFixed(1)}" ` +
+      `height="${ROW - 2}" rx="2" fill="${colour}" fill-opacity=".92"/>` +
+      (label ? `<text x="${(x + 4).toFixed(1)}" y="${level * ROW + 15}" font-size="11" ` +
+               `font-family="ui-monospace,Menlo,monospace" fill="#fff">` +
+               label.replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"})[c]) + `</text>` : "") +
+      `</g>`);
+    registry.push(node);
+    let inner = x;
+    for (const child of node.children) {
+      if (inner >= x + w) break;
+      box(child, inner, level + 1);
+      inner += child.total * scale;
+    }
+  }
+
+  const registry = [];
+  window.__registry = registry;
+  let cursor = PAD;
+  for (const root of roots) { box(root, cursor, 0); cursor += root.total * scale; }
+  flame.innerHTML =
+    `<svg width="100%" height="${(depth + 1) * ROW + 6}" ` +
+    `viewBox="0 0 ${width + 2 * PAD} ${(depth + 1) * ROW + 6}">${parts.join("")}</svg>`;
+
+  flame.querySelectorAll(".box").forEach((element, index) => {
+    const node = registry[index];
+    element.addEventListener("mousemove", event => {
+      let text = node.text + "\n" + node.kind +
+        " \u00b7 total " + fmt(node.total) + " \u00b7 self " + fmt(node.self) +
+        " \u00b7 " + (node.total / DATA.total * 100).toFixed(1) + "% of run";
+      if (node.parse) text += "\nparse " + fmt(node.parse) + " \u00b7 execute " + fmt(node.execute);
+      if (node.arena) text += "\narena peak " + node.arena.toLocaleString() + " B";
+      if (node.note) text += "\n" + node.note;
+      if (node.over) text += "\nchildren measured slower than the whole; self shown as 0";
+      tip.textContent = text;
+      tip.style.opacity = 1;
+      tip.style.left = Math.min(event.clientX + 14, innerWidth - 540) + "px";
+      tip.style.top = (event.clientY + 16) + "px";
+    });
+    element.addEventListener("mouseleave", () => { tip.style.opacity = 0; });
+    element.addEventListener("click", () => {
+      if (!node.children.length) return;
+      focus = node;
+      crumb.textContent = "zoomed: " + node.text.slice(0, 90);
+      draw();
+    });
+  });
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  focus = null; crumb.textContent = "click a box to zoom into its subtree"; draw();
+});
+addEventListener("resize", draw);
+draw();
+</script>
+</div></body></html>

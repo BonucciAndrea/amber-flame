@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amber-flame"
+version = "1.9.6"
+description = "A visual profiler for the Amber columnar time-series engine — flamegraphs, Speedscope and Chrome tracing"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "AGPL-3.0-or-later" }
+authors = [{ name = "the Amber authors" }]
+keywords = ["amber", "profiler", "flamegraph", "speedscope", "tracing", "performance", "kdb", "q"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Debuggers",
+  "Topic :: System :: Benchmark",
+]
+# No dependencies at all. The exporters write JSON, SVG and HTML by hand; the
+# embedded backend imports `amber` lazily and the remote backend imports
+# `amber-arrow` lazily, so `amber-flame parse` -- which turns captured \trace
+# output into the same four reports -- runs with nothing installed but Python.
+dependencies = []
+
+[project.optional-dependencies]
+embedded = ["amber>=1.9.6"]
+remote   = ["amber-arrow>=1.9.6"]
+dev      = ["pytest>=7", "amber>=1.9.6"]
+
+[project.scripts]
+amber-flame = "amber_flame.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/BonucciAndrea/amber-flame"
+Engine   = "https://github.com/BonucciAndrea/amber"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["amber_flame*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
