@@ -24,7 +24,7 @@ def make_report() -> Report:
         node("trades", "expr", 0.005),
         node("quotes", "expr", 0.005),
     ])
-    return Report(engine="1.9.5 (test)", backend="embedded", source="<test>",
+    return Report(engine="2.0.0 (test)", backend="embedded", source="<test>",
                   roots=[root, second], repeats=3, wall_seconds=1.5)
 
 
@@ -134,7 +134,7 @@ def test_chrome_has_a_phase_lane_and_metadata(tmp_path):
     document = json.loads(open(path).read())
     lanes = {(e["pid"], e["tid"]) for e in document["traceEvents"] if e["ph"] == "X"}
     assert (1, 1) in lanes and (1, 2) in lanes
-    assert document["otherData"]["engine"] == "1.9.5 (test)"
+    assert document["otherData"]["engine"] == "2.0.0 (test)"
     assert "method" in document["otherData"]
 
 

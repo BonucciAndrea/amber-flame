@@ -2,7 +2,7 @@
      viewBox="0 0 1180 162" font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
   <rect width="1180" height="162" fill="#fafaf9"/>
   <text x="16" y="26" font-size="15" font-weight="600" fill="#1c1917">amber-flame</text>
-  <text x="16" y="44" font-size="11" fill="#57534e">/home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k · 1.9.5 (embedded, stdlib: /home/claude/amber-ecosystem/python-amber/src/amber/kmodules)</text>
+  <text x="16" y="44" font-size="11" fill="#57534e">/home/claude/amber-ecosystem/amber-flame/examples/tick_profile.k · 2.0.0 (embedded, stdlib: /home/claude/amber-ecosystem/python-amber/src/amber/kmodules)</text>
   <text x="16" y="60" font-size="11" fill="#78716c">total 1.695 s · 11 statement(s) · best of 1 · 25 boxes too narrow to draw</text>
   <line x1="16" y1="66" x2="1164" y2="66" stroke="#e7e5e4"/>
   <g><title>dev trades`px

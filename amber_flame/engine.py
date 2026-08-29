@@ -16,16 +16,35 @@ which for a sub-millisecond expression is most of what you are looking at. The
 tool says so in the report rather than letting you read it as engine time.
 
 Capturing fd 1 rather than redirecting ``sys.stdout`` is not incidental: the
-engine's tracer writes with ``write(1, ...)`` from C and would not notice
-anything done to a Python object.
+engine's tracer prints from C and would not notice anything done to a Python
+object. Because it prints through buffered stdio, the C buffer is flushed while
+the redirect is still in place (see :func:`_flush_c_stdio`) -- otherwise the
+trace block stays buffered and escapes to the original fd 1 once it is restored.
 """
 
 from __future__ import annotations
 
+import ctypes
 import os
 import re
 import tempfile
 from dataclasses import dataclass
+
+
+def _flush_c_stdio() -> None:
+    """Flush libc's stdout buffer.
+
+    The engine's ``\\trace`` table is printed with buffered ``printf`` from C,
+    not ``write(1, ...)``. When fd 1 is redirected to a capture file that buffer
+    is *not* flushed at the point of redirection, so the bytes would otherwise
+    escape to the original fd 1 once it is restored. Flushing every C stream
+    (``fflush(NULL)``) while the redirect is still in place moves them into the
+    capture instead. Best-effort: if libc is not reachable this is a no-op.
+    """
+    try:
+        ctypes.CDLL(None).fflush(None)
+    except OSError:                                            # pragma: no cover
+        pass
 
 # Duration suffixes as src/trace.c prints them.
 _SCALE = {"ns": 1e-9, "us": 1e-6, "µs": 1e-6, "ms": 1e-3, "s": 1.0}
@@ -144,10 +163,12 @@ class EmbeddedEngine(Engine):
     def _repl(self, command: str) -> tuple[str, str]:
         """Run a REPL backslash command with fd 1 captured.
 
-        `\\trace` prints from C with write(1, ...) and returns nothing, so the
-        only way to read it is to redirect the descriptor itself --
-        contextlib.redirect_stdout rebinds a Python object the C side never
-        looks at.
+        `\\trace` prints from C and returns nothing, so the only way to read it
+        is to redirect the descriptor itself -- contextlib.redirect_stdout
+        rebinds a Python object the C side never looks at. The C side prints
+        through buffered stdio, so the buffer is flushed (see _flush_c_stdio)
+        while the redirect is still in place; otherwise the trace block escapes
+        to the real fd 1 once it is restored.
         """
         escaped = command.replace("\\", "\\\\").replace('"', '\\"')
         with tempfile.TemporaryFile() as sink:
@@ -158,6 +179,8 @@ class EmbeddedEngine(Engine):
                     self.am.eval(f'. "{escaped}"')
                 except Exception as exc:                       # noqa: BLE001
                     return "", str(exc)
+                finally:
+                    _flush_c_stdio()
             finally:
                 os.dup2(saved, 1)
                 os.close(saved)

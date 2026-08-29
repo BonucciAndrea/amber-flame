@@ -75,13 +75,31 @@ for.
 ## Install
 
 ```bash
-pip install amber-flame          # the tool
-pip install amber               # python-amber, for the embedded backend
+pip install amber-flame     # the tool
+pip install amber           # python-amber, for the embedded backend
 ```
 
 **No dependencies.** The exporters write JSON, SVG and HTML by hand; the engine
 backends are imported lazily. `amber-flame parse` — which turns captured `\trace`
 output into the same four reports — runs with nothing installed but Python.
+
+To profile, `amber-flame` needs an engine and its `.k` standard library. The
+`amber` wheel bundles both, so the two `pip install`s above are enough. If you
+point it at a **checkout** of the engine instead, set `AMBER_HOME` (or pass
+`--home DIR`) to the directory holding the `.k` files:
+
+```bash
+export AMBER_HOME=/path/to/amber
+```
+
+### From source
+
+```bash
+git clone https://github.com/BonucciAndrea/amber-flame
+cd amber-flame
+python -m venv .venv && . .venv/bin/activate
+pip install -e ".[dev]"     # the tool, plus pytest and python-amber
+```
 
 ---
 
@@ -184,8 +202,10 @@ pays, and including it would make every cheap expression look dominated by
 printing.
 
 Capturing file descriptor 1 rather than redirecting `sys.stdout` is not
-incidental: the engine's tracer writes with `write(1, …)` from C and would not
-notice anything done to a Python object.
+incidental: the engine's tracer prints from C and would not notice anything done
+to a Python object. It prints through buffered stdio, so the buffer is flushed
+while fd 1 is still redirected — otherwise the block stays buffered and escapes
+to the real fd 1 the moment it is restored.
 
 And one thing the trace block cannot tell you: **`\trace` prints its phase table
 even when the expression raised** — the parse succeeded, the execute failed in

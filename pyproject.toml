@@ -26,9 +26,9 @@ classifiers = [
 dependencies = []
 
 [project.optional-dependencies]
-embedded = ["amber>=1.9.6"]
-remote   = ["amber-arrow>=1.9.6"]
-dev      = ["pytest>=7", "amber>=1.9.6"]
+embedded = ["amber>=2.0.0"]
+remote   = ["amber-arrow>=2.0.0"]
+dev      = ["pytest>=7", "amber>=2.0.0"]
 
 [project.scripts]
 amber-flame = "amber_flame.__main__:main"
